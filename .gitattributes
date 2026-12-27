@@ -11,3 +11,4 @@
 /.gitignore export-ignore
 /.dockerignore export-ignore
 /THREAT-MODEL.md export-ignore
+/.scrutinizer.yml export-ignore
