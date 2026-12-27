@@ -60,6 +60,20 @@ final class CodeRabbitFindingsTest extends TestCase
         Cookie::set('a', $value);
     }
 
+    public function test_fake_treats_a_leading_dot_in_the_domain_as_the_same_domain(): void
+    {
+        $fake = Cookie::fake();
+        Cookie::configure(['profiles' => [
+            'dotted' => ['domain' => '.example.com'],
+            'bare' => ['domain' => 'example.com'],
+        ]]);
+
+        Cookie::profile('dotted')->set('id', '1');
+        Cookie::profile('bare')->forget('id');
+
+        $fake->assertForgotten('id', 'dotted');
+    }
+
     public function test_fake_does_not_mix_profiles_that_differ_by_path(): void
     {
         $fake = Cookie::fake();

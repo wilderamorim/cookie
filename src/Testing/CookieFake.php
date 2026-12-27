@@ -59,7 +59,7 @@ final readonly class CookieFake
         $fullName = $settings->prefix . $name;
 
         foreach (array_reverse($this->transport->sent) as $cookie) {
-            if ($cookie->name === $fullName && $cookie->path === $settings->path && $cookie->domain === $settings->domain) {
+            if ($cookie->name === $fullName && $cookie->path === $settings->path && ltrim($cookie->domain, '.') === ltrim($settings->domain, '.')) {
                 return $cookie;
             }
         }

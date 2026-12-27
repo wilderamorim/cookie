@@ -176,7 +176,7 @@ $fake->assertSet('theme', 'light');
 $fake->assertForgotten('cart');
 ```
 
-When the code under test should not write any cookie, use `$fake->assertNothingSet()`.
+When the code under test should not set any cookie, use `$fake->assertNothingSet()`. Deleting one still passes.
 
 Call `Cookie::reset()` between tests.
 
