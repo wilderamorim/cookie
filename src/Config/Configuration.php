@@ -179,15 +179,9 @@ final readonly class Configuration
         );
     }
 
-    /** Returns the text when it is a positive relative duration, such as "2 hours". */
+    /** Returns the text when it is a valid duration. */
     private static function duration(mixed $value): ?string
     {
-        if (!is_string($value)) {
-            return null;
-        }
-
-        $seconds = strtotime($value, 0);
-
-        return $seconds !== false && $seconds > 0 ? $value : null;
+        return is_string($value) && Duration::after($value, 0) !== null ? $value : null;
     }
 }

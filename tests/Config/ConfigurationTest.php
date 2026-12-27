@@ -52,6 +52,8 @@ final class ConfigurationTest extends TestCase
         yield 'lifetime text' => $profile(['lifetime' => 'banana']);
         yield 'lifetime negative' => $profile(['lifetime' => '-1 day']);
         yield 'lifetime empty' => $profile(['lifetime' => '']);
+        yield 'lifetime timezone letter' => $profile(['lifetime' => 'x']);
+        yield 'lifetime not a duration' => $profile(['lifetime' => 'tomorrow']);
         yield 'max_age null' => $profile(['max_age' => null]);
         yield 'path' => $profile(['path' => 'x']);
         yield 'path with separator' => $profile(['path' => '/a;b']);

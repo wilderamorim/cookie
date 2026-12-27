@@ -8,7 +8,11 @@ use ElePHPant\Cookie\Encryption\Encrypter;
 
 final readonly class Profile
 {
-    /** @param Encrypter|class-string<Encrypter>|null $encrypter */
+    /**
+     * @param 'Lax'|'Strict'|'None' $samesite
+     * @param 'none'|'signed'|'encrypted' $protection
+     * @param Encrypter|class-string<Encrypter>|null $encrypter
+     */
     public function __construct(
         public ?string $lifetime,
         public string $path,
