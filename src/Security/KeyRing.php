@@ -8,7 +8,7 @@ namespace ElePHPant\Cookie\Security;
 final readonly class KeyRing
 {
     /** @param list<string> $keys */
-    public function __construct(private array $keys) {}
+    public function __construct(#[\SensitiveParameter] private array $keys) {}
 
     /** @return list<string> */
     public function signingKeys(): array
@@ -25,6 +25,6 @@ final readonly class KeyRing
     /** @return list<string> */
     private function derive(string $purpose): array
     {
-        return array_map(static fn(string $key): string => hash_hkdf('sha256', $key, 32, $purpose), $this->keys);
+        return array_map(static fn(#[\SensitiveParameter] string $key): string => hash_hkdf('sha256', $key, 32, $purpose), $this->keys);
     }
 }

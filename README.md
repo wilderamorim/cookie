@@ -127,6 +127,8 @@ To rotate, put the new key first: `'keys' => [$new, $old]`. The first key writes
 - Protected values are bound to the cookie name, so they cannot be copied to another cookie.
 - A copy of a protected cookie keeps working until it expires. To revoke a login, keep state on the server.
 - Names accept letters, digits and ``!#$%&'*+-^_`|~``. Dots and spaces are refused, because PHP rewrites them.
+- Protected profiles only take valid UTF-8. Encode binary data first, with `base64_encode` for example.
+- If your own encrypter throws while reading, the cookie counts as absent, so `add()` replaces it.
 - Cookies over 4096 bytes throw `CookieTooLarge` instead of being dropped by the browser.
 
 Reading a plain cookie from JavaScript: the value is URL encoded, and anything that is not a non-empty string is stored as

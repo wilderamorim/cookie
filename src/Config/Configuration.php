@@ -29,10 +29,10 @@ final readonly class Configuration
      * @param list<string> $keys
      * @param array<string, Profile> $profiles
      */
-    private function __construct(public array $keys, private array $profiles) {}
+    private function __construct(#[\SensitiveParameter] public array $keys, private array $profiles) {}
 
     /** @param array<array-key, mixed> $config */
-    public static function fromArray(array $config): self
+    public static function fromArray(#[\SensitiveParameter] array $config): self
     {
         self::assertKnown($config, ['keys', 'default', 'profiles'], 'configuration');
 
@@ -60,7 +60,7 @@ final readonly class Configuration
     }
 
     /** @return list<string> */
-    private static function keys(mixed $keys): array
+    private static function keys(#[\SensitiveParameter] mixed $keys): array
     {
         if (!is_array($keys)) {
             throw new InvalidConfiguration('"keys" must be an array of strings.');
@@ -95,7 +95,7 @@ final readonly class Configuration
      * @param array<array-key, mixed> $given
      * @param list<string> $known
      */
-    private static function assertKnown(array $given, array $known, string $where): void
+    private static function assertKnown(#[\SensitiveParameter] array $given, array $known, string $where): void
     {
         $unknown = array_diff(array_keys($given), $known);
 
@@ -109,7 +109,7 @@ final readonly class Configuration
      * @param array<array-key, mixed> $own
      * @param list<string> $keys
      */
-    private static function profileFrom(string $name, array $default, array $own, array $keys): Profile
+    private static function profileFrom(string $name, array $default, array $own, #[\SensitiveParameter] array $keys): Profile
     {
         $options = array_replace(self::DEFAULTS, $default, $own);
         $fail = static fn(string $option): InvalidConfiguration

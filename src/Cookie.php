@@ -19,7 +19,7 @@ final class Cookie
     private static ?CookieManager $manager = null;
 
     /** @param array<array-key, mixed> $config */
-    public static function configure(array $config): void
+    public static function configure(#[\SensitiveParameter] array $config): void
     {
         self::$configuration = Configuration::fromArray($config);
         self::$manager = null;

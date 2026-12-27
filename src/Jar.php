@@ -72,7 +72,8 @@ final readonly class Jar
         foreach (array_keys($this->bag->all()) as $fullName) {
             $fullName = (string) $fullName;
 
-            if (!str_starts_with($fullName, $prefix) || $fullName === $prefix) {
+            // Names set() and forget() would refuse are left out: a third party can create them.
+            if (!str_starts_with($fullName, $prefix) || $fullName === $prefix || !self::isValidName($fullName)) {
                 continue;
             }
 
@@ -113,11 +114,16 @@ final readonly class Jar
     private function fullName(string $name): string
     {
         // Dots and spaces are rewritten to "_" by PHP on the way in, so they could never be read back.
-        if ($name === '' || preg_match('/^[!#$%&\'*+\-^_`|~0-9A-Za-z]+$/D', $name) !== 1) {
+        if (!self::isValidName($name)) {
             throw new InvalidName("Invalid cookie name \"{$name}\".");
         }
 
         return $this->profile->prefix . $name;
+    }
+
+    private static function isValidName(string $name): bool
+    {
+        return preg_match('/^[!#$%&\'*+\-^_`|~0-9A-Za-z]+$/D', $name) === 1;
     }
 
     /** Returns the Unix timestamp to send, or 0 for a session cookie. */

@@ -10,7 +10,8 @@ Check these first. Your code keeps running and behaves differently.
 |---|---|
 | `set('a', 'v', 20)` meant 20 **minutes** (or your `expiration` unit) | an integer is **seconds**: use `'20 minutes'` |
 | `has('a', 'v')` compared the value | the second argument is ignored: use `get('a') === 'v'` |
-| AES cookies were readable | they are ignored: users stored there must sign in again |
+| AES cookies were readable | `signed` and `encrypted` profiles ignore them: users stored there must sign in again. A `none` profile, the default, returns the encrypted text as is, so `if (get('user'))` is still true |
+| `5`, `1.5` and booleans came back as numbers and booleans | they come back as strings, and `get('visits', 0)` returns `0` because the type differs |
 | Plain arrays came back as arrays | they come back as the JSON text |
 | Base64 cookies came back decoded | they come back as the Base64 text |
 | `secure` and `httponly` were off | both are on: over plain HTTP set `'secure' => false`, and JavaScript needs `'httponly' => false` |

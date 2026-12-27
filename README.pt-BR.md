@@ -121,6 +121,8 @@ Para trocar de chave, ponha a nova primeiro: `'keys' => [$nova, $antiga]`. A pri
 - O valor protegido fica preso ao nome do cookie, então não dá para copiar de um para outro.
 - Uma cópia de cookie protegido continua valendo até vencer. Para revogar um login, guarde estado no servidor.
 - O nome aceita letras, números e ``!#$%&'*+-^_`|~``. Ponto e espaço são recusados, porque o PHP os reescreve.
+- Perfil protegido só aceita UTF-8 válido. Codifique dado binário antes, com `base64_encode` por exemplo.
+- Se o seu `Encrypter` lançar exceção na leitura, o cookie conta como ausente, então `add()` o substitui.
 - Cookie acima de 4096 bytes lança `CookieTooLarge`, em vez de ser descartado pelo navegador.
 
 Para ler um cookie puro no JavaScript: o valor vai codificado para URL, e o que não for texto preenchido é gravado como

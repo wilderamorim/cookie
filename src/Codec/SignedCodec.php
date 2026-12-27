@@ -48,7 +48,7 @@ final readonly class SignedCodec implements Codec
         return null;
     }
 
-    private function mac(string $name, string $json, string $key): string
+    private function mac(string $name, string $json, #[\SensitiveParameter] string $key): string
     {
         return hash_hmac('sha256', "s1\0{$name}\0{$json}", $key, true);
     }

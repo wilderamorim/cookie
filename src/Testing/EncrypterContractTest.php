@@ -23,21 +23,34 @@ abstract class EncrypterContractTest extends TestCase
 
     public function test_rejects_any_flipped_byte(): void
     {
-        $payload = $this->encrypter()->encrypt('{"role":"user"}', 'name');
+        $encrypter = $this->encrypter();
+        $payload = $encrypter->encrypt('{"role":"user"}', 'name');
 
         for ($i = 0; $i < strlen($payload); $i++) {
             $tampered = $payload;
             $tampered[$i] = chr(ord($tampered[$i]) ^ 1);
 
-            self::assertNull($this->encrypter()->decrypt($tampered, 'name'), "Byte {$i} was changed and accepted.");
+            self::assertNull($encrypter->decrypt($tampered, 'name'), "Byte {$i} was changed and accepted.");
         }
     }
 
     public function test_rejects_other_context(): void
     {
-        $payload = $this->encrypter()->encrypt('value', 'name');
+        $encrypter = $this->encrypter();
+        $payload = $encrypter->encrypt('value', 'name');
 
-        self::assertNull($this->encrypter()->decrypt($payload, 'other'));
+        self::assertSame('value', $encrypter->decrypt($payload, 'name'));
+        self::assertNull($encrypter->decrypt($payload, 'other'));
+    }
+
+    public function test_rejects_a_truncated_payload(): void
+    {
+        $encrypter = $this->encrypter();
+        $payload = $encrypter->encrypt('value', 'name');
+
+        for ($length = 0; $length < strlen($payload); $length++) {
+            self::assertNull($encrypter->decrypt(substr($payload, 0, $length), 'name'), "Cut at {$length} bytes.");
+        }
     }
 
     public function test_rejects_garbage(): void
