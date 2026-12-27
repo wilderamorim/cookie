@@ -8,11 +8,18 @@ use ElePHPant\Cookie\Exceptions\InvalidValue;
 
 final class ValueGuard
 {
-    public static function assertSupported(mixed $value): void
+    /** Below the JSON limit of 512, and it also stops arrays that contain themselves. */
+    private const MAXIMUM_DEPTH = 500;
+
+    public static function assertSupported(mixed $value, int $depth = 0): void
     {
         if (is_array($value)) {
+            if ($depth >= self::MAXIMUM_DEPTH) {
+                throw new InvalidValue('The array is nested too deeply.');
+            }
+
             foreach ($value as $item) {
-                self::assertSupported($item);
+                self::assertSupported($item, $depth + 1);
             }
 
             return;

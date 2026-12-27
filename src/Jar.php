@@ -18,6 +18,9 @@ final readonly class Jar
 {
     private const MAXIMUM_BYTES = 4096;
 
+    /** 31 December 9999: PHP refuses to send a later expiry. */
+    private const LATEST_EXPIRY = 253402300799;
+
     /** @param \Closure(): int $clock */
     public function __construct(
         private Profile $profile,
@@ -135,13 +138,13 @@ final readonly class Jar
         $expires = match (true) {
             $ttl === null => 0,
             is_string($ttl) => Duration::after($ttl, $now),
-            is_int($ttl) => $ttl > 0 ? $now + $ttl : null,
+            is_int($ttl) => $ttl > 0 && $ttl <= self::LATEST_EXPIRY - $now ? $now + $ttl : null,
             $ttl instanceof \DateInterval => (new \DateTimeImmutable("@{$now}"))->add($ttl)->getTimestamp(),
             default => $ttl->getTimestamp(),
         };
 
-        if ($expires === null || ($ttl !== null && $expires <= $now)) {
-            throw new InvalidLifetime('The lifetime must end in the future. Use forget() to delete a cookie.');
+        if ($expires === null || $expires > self::LATEST_EXPIRY || ($ttl !== null && $expires <= $now)) {
+            throw new InvalidLifetime('The lifetime must end in the future and before the year 10000. Use forget() to delete a cookie.');
         }
 
         return $expires;

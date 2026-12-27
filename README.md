@@ -174,8 +174,9 @@ $controller->switchTheme();
 
 $fake->assertSet('theme', 'light');
 $fake->assertForgotten('cart');
-$fake->assertNothingSet();
 ```
+
+When the code under test should not write any cookie, use `$fake->assertNothingSet()`.
 
 Call `Cookie::reset()` between tests.
 

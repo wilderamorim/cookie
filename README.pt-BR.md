@@ -168,8 +168,9 @@ $controller->switchTheme();
 
 $fake->assertSet('theme', 'light');
 $fake->assertForgotten('cart');
-$fake->assertNothingSet();
 ```
+
+Quando o código testado não deve gravar cookie nenhum, use `$fake->assertNothingSet()`.
 
 Chame `Cookie::reset()` entre os testes.
 

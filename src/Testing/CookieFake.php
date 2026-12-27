@@ -55,10 +55,11 @@ final readonly class CookieFake
 
     private function last(string $name, string $profile): ?SentCookie
     {
-        $fullName = ($this->configuration)()->profile($profile)->prefix . $name;
+        $settings = ($this->configuration)()->profile($profile);
+        $fullName = $settings->prefix . $name;
 
         foreach (array_reverse($this->transport->sent) as $cookie) {
-            if ($cookie->name === $fullName) {
+            if ($cookie->name === $fullName && $cookie->path === $settings->path && $cookie->domain === $settings->domain) {
                 return $cookie;
             }
         }
