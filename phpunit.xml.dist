@@ -13,5 +13,5 @@
     <testsuites>
         <testsuite name="default"><directory>tests</directory></testsuite>
     </testsuites>
-    <source><include><directory>src</directory></include></source>
+    <source ignoreIndirectDeprecations="true"><include><directory>src</directory></include></source>
 </phpunit>
