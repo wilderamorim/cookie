@@ -22,7 +22,8 @@
         "phpunit/phpunit": "^12"
     },
     "autoload": {
-        "psr-4": {"ElePHPant\\Cookie\\": "src/"}
+        "psr-4": {"ElePHPant\\Cookie\\": "src/"},
+        "files": ["src/functions.php"]
     },
     "autoload-dev": {
         "psr-4": {"ElePHPant\\Cookie\\Tests\\": "tests/"}
