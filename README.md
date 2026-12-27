@@ -189,6 +189,18 @@ for another.** Swoole and RoadRunner are not supported, as they do not use PHP's
 
 3.0 is a rewrite. Read [UPGRADE.md](UPGRADE.md) before updating: some changes do not raise errors.
 
+## Try it in the browser
+
+Clone the repository and run the pages in [`examples/`](examples). You only need Docker:
+
+```bash
+docker compose run --rm php composer install
+docker compose run --rm -p 8000:8000 php php -S 0.0.0.0:8000 -t examples
+```
+
+Open http://localhost:8000 (not `0.0.0.0`): Chrome and Firefox accept `Secure` cookies there without HTTPS. Safari may
+need `'secure' => false`. One of the pages lets you alter a cookie and see the library refuse it.
+
 ## Contributing and security
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

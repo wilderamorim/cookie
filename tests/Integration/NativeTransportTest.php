@@ -4,45 +4,11 @@ declare(strict_types=1);
 
 namespace ElePHPant\Cookie\Tests\Integration;
 
-use PHPUnit\Framework\TestCase;
-
-final class NativeTransportTest extends TestCase
+final class NativeTransportTest extends ServerTestCase
 {
-    /** @var resource */
-    private static $server;
-
-    private static string $url;
-
-    public static function setUpBeforeClass(): void
+    protected static function serverArguments(): array
     {
-        $probe = stream_socket_server('tcp://127.0.0.1:0');
-        self::assertIsResource($probe);
-        $address = (string) stream_socket_get_name($probe, false);
-        fclose($probe);
-
-        $server = proc_open(
-            [PHP_BINARY, '-d', 'output_buffering=0', '-S', $address, __DIR__ . '/server.php'],
-            [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']],
-            $pipes,
-        );
-        self::assertIsResource($server);
-        self::$server = $server;
-        self::$url = "http://{$address}";
-
-        for ($attempt = 0; $attempt < 100; $attempt++) {
-            if (@file_get_contents(self::$url . '/') !== false) {
-                return;
-            }
-            usleep(50_000);
-        }
-
-        self::fail('The test server did not start.');
-    }
-
-    public static function tearDownAfterClass(): void
-    {
-        proc_terminate(self::$server);
-        proc_close(self::$server);
+        return [__DIR__ . '/server.php'];
     }
 
     public function test_sends_secure_attributes_and_round_trips_the_value(): void

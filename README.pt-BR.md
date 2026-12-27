@@ -183,6 +183,18 @@ para outro.** Swoole e RoadRunner não são suportados, porque não usam as fun�
 
 A 3.0 é uma reescrita. Leia o [UPGRADE.md](UPGRADE.md) antes de atualizar: algumas mudanças não geram erro.
 
+## Teste no navegador
+
+Clone o repositório e rode as páginas de [`examples/`](examples). Só precisa de Docker:
+
+```bash
+docker compose run --rm php composer install
+docker compose run --rm -p 8000:8000 php php -S 0.0.0.0:8000 -t examples
+```
+
+Abra http://localhost:8000 (e não `0.0.0.0`): ali o Chrome e o Firefox aceitam cookie `Secure` sem HTTPS. O Safari pode
+precisar de `'secure' => false`. Uma das páginas deixa você alterar um cookie e ver a biblioteca recusar.
+
 ## Contribuição e segurança
 
 Veja [CONTRIBUTING.md](CONTRIBUTING.md) e [SECURITY.md](SECURITY.md).
