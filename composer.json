@@ -1,28 +1,37 @@
 {
-  "name": "elephpant/cookie",
-  "description": "A simple and effective way to work with Cookies",
-  "keywords": [
-    "ElePHPant",
-    "Cookie"
-  ],
-  "homepage": "https://www.linkedin.com/in/wilderamorim/",
-  "license": "MIT",
-  "authors": [
-    {
-      "name": "Wilder Amorim",
-      "email": "wilderamorim@msn.com",
-      "homepage": "https://github.com/wilderamorim",
-      "role": "Developer"
-    }
-  ],
-  "require": {
-    "php": "^7.4",
-    "ext-json": "*",
-    "ext-openssl": "*"
-  },
-  "autoload": {
-    "psr-4": {
-      "ElePHPant\\Cookie\\": "src/"
-    }
-  }
+    "name": "elephpant/cookie",
+    "description": "Secure cookies for plain PHP: safe defaults, profiles, authenticated encryption and a test fake.",
+    "keywords": ["cookie", "cookies", "secure-cookies", "encrypted-cookies", "samesite", "security"],
+    "homepage": "https://github.com/wilderamorim/cookie",
+    "license": "MIT",
+    "authors": [
+        {"name": "Wilder Amorim", "homepage": "https://github.com/wilderamorim", "role": "Developer"}
+    ],
+    "support": {
+        "issues": "https://github.com/wilderamorim/cookie/issues",
+        "source": "https://github.com/wilderamorim/cookie"
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*",
+        "ext-openssl": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12"
+    },
+    "autoload": {
+        "psr-4": {"ElePHPant\\Cookie\\": "src/"},
+        "files": ["src/functions.php"]
+    },
+    "autoload-dev": {
+        "psr-4": {"ElePHPant\\Cookie\\Tests\\": "tests/"}
+    },
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse --no-progress",
+        "cs": "php-cs-fixer fix"
+    },
+    "config": {"sort-packages": true}
 }
