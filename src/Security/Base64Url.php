@@ -19,6 +19,7 @@ final class Base64Url
 
         $bytes = base64_decode(strtr($text, '-_', '+/'), true);
 
-        return $bytes === false ? null : $bytes;
+        // Unused trailing bits would let different texts stand for the same bytes.
+        return $bytes === false || self::encode($bytes) !== $text ? null : $bytes;
     }
 }
