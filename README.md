@@ -3,6 +3,7 @@
 Secure cookies for plain PHP, in one line, with no framework.
 
 [![CI](https://github.com/wilderamorim/cookie/actions/workflows/ci.yml/badge.svg)](https://github.com/wilderamorim/cookie/actions/workflows/ci.yml)
+[![Quality score](https://scrutinizer-ci.com/g/wilderamorim/cookie/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/wilderamorim/cookie)
 [![Latest version](https://img.shields.io/packagist/v/elephpant/cookie.svg)](https://packagist.org/packages/elephpant/cookie)
 [![PHP](https://img.shields.io/packagist/php-v/elephpant/cookie.svg)](https://packagist.org/packages/elephpant/cookie)
 [![Downloads](https://img.shields.io/packagist/dt/elephpant/cookie.svg)](https://packagist.org/packages/elephpant/cookie)
